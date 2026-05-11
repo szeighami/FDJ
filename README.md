@@ -4,6 +4,7 @@ This repository contains the code for the Featurized-Decomposition Join (FDJ)
 algorithm. FDJ joins two tables under a natural-language join condition by
 (1) discovering cheap features from a small training sample and
 (2) creating a logical combination of the features to peform the join.
+See the [paper](https://arxiv.org/abs/2512.05399) for details.
 
 
 ## Installation
@@ -148,3 +149,13 @@ The numeric knobs are:
   written to disk.
 
 
+## Citation
+
+```bibtex
+@article{zeighami2025fdj,
+  title={Featurized-Decomposition Join: Low-Cost Semantic Joins with Guarantees},
+  author={Zeighami, Sepanta and Shankar, Shreya and Parameswaran, Aditya},
+  journal={arXiv preprint arXiv:2512.05399},
+  year={2025}
+}
+```

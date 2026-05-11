@@ -1,0 +1,26 @@
+# Secrets
+api_keys.py
+
+# Local cache
+.llm_cache/
+
+# Run artifacts
+quickstart/conf.json
+quickstart/*.json
+quickstart/*.csv
+!quickstart/data/*.csv
+*_joined.csv
+*_pre_llm.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

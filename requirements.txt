@@ -1,0 +1,10 @@
+litellm>=1.83
+openai>=2.0
+pandas>=2.0
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+xgboost>=2.0
+tiktoken>=0.7
+tqdm>=4.66
+pydantic>=2.7

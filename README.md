@@ -16,7 +16,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Make sure to set your API keys.
+Set your Azure OpenAI credentials as environment variables before running:
+
+```bash
+export AZURE_API_KEY="..."
+export AZURE_API_BASE="https://<your-resource>.openai.azure.com/"
+export AZURE_API_VERSION="2024-12-01-preview"
+```
 
 
 ## How to Run

@@ -1,6 +1,3 @@
-# Secrets
-api_keys.py
-
 # Local cache
 .llm_cache/
 

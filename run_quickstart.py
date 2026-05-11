@@ -13,8 +13,6 @@ import os
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PROJECT_ROOT)
 
-import api_keys  # noqa: F401  -- sets Azure env vars
-
 from fdj import JoinConfing
 from main import join, save_run_output
 

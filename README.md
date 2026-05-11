@@ -108,16 +108,16 @@ change them for a single experiment, override the field in your runner script
 
 | field                 | type    | default                | meaning                                                                       |
 |-----------------------|---------|------------------------|-------------------------------------------------------------------------------|
-| `model`               | string  | `azure/gpt-5.4-nano`   | extraction / join LLM (Yes/No verification + per-column feature extraction)  |
+| `model`               | string  | `azure/gpt-5.4-nano`   | extraction / join LLM (obtaining join outcome + per-column feature extraction)|
 | `reasoning_model`     | string  | `azure/gpt-5.4`        | reasoning LLM (feature ideation, distance choice, rule refinement)            |
-| `no_train_neg`        | int     | `1500`                 | size of negative training sample drawn from the cross product                 |
-| `min_train_pos`       | int     | `250`                  | how many positives to find before sampling stops                              |
+| `no_train_neg`        | int     | `1500`                 | size of negative training samples                                             |
+| `min_train_pos`       | int     | `250`                  | size of positive training samples                                             |
 | `max_iter`            | int     | `4`                    | feature-discovery iterations                                                  |
-| `max_cost`            | int     | `10`                   | early-stop cost threshold for the iteration loop                              |
+| `max_cost`            | int     | `10`                   | early-stop cost threshold for feature discovery iteration loop                |
 | `random_seed`         | int     | `0`                    | seeds all sampling and LLM `seed=` parameters                                 |
 | `verbose`             | bool    | `true`                 | when `true`, every method emits `[ClassName.method] stage` progress lines     |
-| `delta`               | float   | `0.1`                  | failure probability for the threshold-selection bound                         |
-| `target_recall`       | float   | `0.9`                  | recall guarantee the threshold selector targets                               |
+| `delta`               | float   | `0.1`                  | failure probability for guarantees                                            |
+| `target_recall`       | float   | `0.9`                  | recall guarantee                                                              |
 | `use_percentile_conf` | bool    | `true`                 | rank confidences against the negative distribution before thresholding        |
 | `use_cache`           | bool    | `true`                 | use `.llm_cache/` for previously seen LLM and embedding requests              |
 | `save_to_cache`       | bool    | `true`                 | write fresh LLM responses into `.llm_cache/`                                  |
@@ -131,22 +131,11 @@ The numeric knobs are:
 
 | field                 | type | default | meaning                                                                |
 |-----------------------|------|---------|------------------------------------------------------------------------|
-| `no_pos_examples`     | int  | `2`     | positives passed as in-context examples in the *outer* feature ideation|
-| `no_neg_examples`     | int  | `2`     | negatives in the outer ideation                                        |
-| `no_pos_examples_l2`  | int  | `10`    | positives used in the *inner* iterative-refinement loop                |
-| `no_neg_examples_l2`  | int  | `30`    | negatives in the inner loop                                            |
+| `no_pos_examples`     | int  | `2`     | positives passed as in-context examples for creating features          |
+| `no_neg_examples`     | int  | `2`     | negatives passed as in-context examples for creating features          |
+| `no_pos_examples_l2`  | int  | `10`    | positives used  to evaluate features                                   |
+| `no_neg_examples_l2`  | int  | `30`    | negatives used  to evaluate features                                   |
 
-### Cost & cache controls
-
-- `model` / `reasoning_model`: bigger model → better recall but higher cost. The
-  extraction model is hit *per pair survivor*, so it dominates cost.
-- `max_budget`: set this to the dollar cap you're willing to spend. `Budget`
-  charges live as the API responds and raises `BudgetExceededError` when
-  exceeded.
-- `use_cache` / `save_to_cache` / `reset_cache`: caching lives in
-  `.llm_cache/` (LLM responses as `<sha256>.json`, embeddings as
-  `emb_<sha256>.npy`). Toggle these to control which calls are read from /
-  written to disk.
 
 
 ## Citation
